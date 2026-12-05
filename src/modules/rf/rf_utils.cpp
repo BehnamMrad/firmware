@@ -291,10 +291,11 @@ bool initRfModule(String mode, float frequency) {
             ELECHOUSE_cc1101.setRxBW(256); // generic profile for scan/hopping
             ELECHOUSE_cc1101.setDRate(50);
         }
-        ELECHOUSE_cc1101.setClb(1, 24, 28); // Keep upstream 315 MHz FSCTRL0 range
-        ELECHOUSE_cc1101.setClb(2, 31, 38); // Keep upstream 433 MHz FSCTRL0 range
-        ELECHOUSE_cc1101.setClb(3, 65, 76); // Keep upstream 868 MHz FSCTRL0 range
-        ELECHOUSE_cc1101.setClb(4, 77, 79); // Keep upstream 915 MHz FSCTRL0 range
+        ELECHOUSE_cc1101.setClb(1, 0, 0); // Keep upstream 315 MHz FSCTRL0 range
+        ELECHOUSE_cc1101.setClb(2, 0, 0); // Keep upstream 433 MHz FSCTRL0 range
+        ELECHOUSE_cc1101.setClb(3, 0, 0); // Keep upstream 868 MHz FSCTRL0 range
+        ELECHOUSE_cc1101.setClb(4, 0, 0); // Keep upstream 915 MHz FSCTRL0 range
+        ELECHOUSE_cc1101.SpiWriteReg(CC1101_FSCTRL0, 0x00);
         // set modulation mode. 0 = 2-FSK, 1 = GFSK, 2 = ASK/OOK, 3 = 4-FSK, 4 = MSK.
         ELECHOUSE_cc1101.setModulation(2);
         // Format of RX and TX data.
