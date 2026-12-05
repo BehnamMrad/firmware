@@ -121,7 +121,8 @@ void cc1101ApplyPreciseCalibration(float frequency, bool isTx) {
     } else {
         return;
     }
-
+    fsctrl0 = 0x00; 
+    
     test0 = highVco ? 0x09 : 0x0B;
 
     ELECHOUSE_cc1101.SpiWriteReg(CC1101_FSCTRL0, fsctrl0);
